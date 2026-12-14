@@ -11,7 +11,7 @@ def fibonacci(n: int) -> int:
         return n
     return fibonacci(n - 1) + fibonacci(n - 2)
 
-@lru_cache(10000)
+@lru_cache(1000)
 def fibonacci_loop(n: int) -> int:
     if n < 0:
         raise ValueError('n must be non-negative')
@@ -21,11 +21,14 @@ def fibonacci_loop(n: int) -> int:
     return prev
 
 def fibonacci_series(n: int)-> list[int]:
+    if n < 0:
+        raise ValueError('n must be non-negative')
     res = []
-    i = 0
-    while i <= n:
-        res.append(fibonacci_loop(i))
-        i += 1
+    cur, prev = 1, 0
+    res.append(prev)
+    for _ in range(n):
+        prev, cur = cur, prev + cur
+        res.append(prev)
     return res
 
 if __name__ == "__main__":
