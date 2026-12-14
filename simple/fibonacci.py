@@ -1,33 +1,37 @@
-from collections import deque
 from functools import lru_cache
 
+"""Return the nth Fibonacci number, with F(0) = 0 and F(1) = 1."""
+
+## It will fail with value n >= 1000
 @lru_cache(10000)
 def fibonacci(n: int) -> int:
-    if n == 0:
-        return 0
-    elif n == 1:
-        return 1
+    if n < 0:
+        raise ValueError('n must be non-negative')
+    if n <= 1:
+        return n
     return fibonacci(n - 1) + fibonacci(n - 2)
 
-def fibonacci_DFS(n:int)->int:
-    if n == 0:
-        return 0
-    if n== 1:
-        return 1
-    dq = deque()
-    dq.append(0)
-    dq.append(1)
-    while n > 1:
-        current = dq.pop()
-        prev = dq.pop()
-        dq.append(current)
-        dq.append(current + prev)
-        n -= 1
-    return dq.pop()
+@lru_cache(10000)
+def fibonacci_loop(n: int) -> int:
+    if n < 0:
+        raise ValueError('n must be non-negative')
+    cur, prev = 1, 0
+    for _ in range(n):
+        prev, cur = cur, cur + prev
+    return prev
 
+def fibonacci_series(n: int)-> list[int]:
+    res = []
+    i = 0
+    while i <= n:
+        res.append(fibonacci_loop(i))
+        i += 1
+    return res
 
 if __name__ == "__main__":
-    val = fibonacci(10)
+    val = fibonacci(6)
     print(val)
+    val = fibonacci_loop(6)
+    print(val)
+    print(fibonacci_series(6))
 
-    print(fibonacci_DFS(1000))
