@@ -1,9 +1,7 @@
-import numpy as np
-
 def knapsack(values: list, capacity: int, wts: list) -> int:
     if len(values) != len(wts):
         raise ValueError('length of values and wts should match')
-    dp = np.zeros(capacity + 1, dtype=np.int32)
+    dp = [0] * (capacity + 1)
     for ind, value in enumerate(values):
         for w in range(capacity, wts[ind] - 1, -1):
             dp[w] = max(dp[w], value + dp[w - wts[ind]])
