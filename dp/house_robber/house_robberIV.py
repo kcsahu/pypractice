@@ -33,7 +33,7 @@ def min_capability(nums: list, k: int):
                 i += 1
             if counter == k:
                 return True
-        return counter > k
+        return False
 
     min_rob, max_rob = min(nums), max(nums)
     res = max_rob
