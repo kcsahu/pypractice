@@ -56,6 +56,6 @@ if __name__ == "__main__":
     print(res)
     assert res == 5
 
-    res = min_capability([9,25,16,6,18], 1)
+    res = min_capability([9,25,16,6,18, 14], 3)
     print(res)
-    assert res == 6
+    assert res == 14
