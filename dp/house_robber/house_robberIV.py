@@ -40,7 +40,6 @@ def min_capability(nums: list, k: int):
     while min_rob <= max_rob:
         mid = min_rob +((max_rob - min_rob)>>1)
         if can_rob(mid):
-        # if __can_rob(nums, mid, k):
             res = mid
             max_rob = mid -1
         else:
